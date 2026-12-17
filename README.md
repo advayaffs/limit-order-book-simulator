@@ -35,16 +35,31 @@ Prices are integer cents. The `--fee` flag is in cents per maker share filled, n
 
 Inventory-aware quoting reduced drawdown in this run but also reduced marked P&L. It did not dominate on every metric. The event-level CSV is included for further analysis.
 
+## Many sessions, not one
+
+One seed can mislead, so `many_seeds.py` repeats the comparison over 200 independent sessions of 5,000 orders. Both strategies see the same orders in each session.
+
+| | Symmetric | Inventory-aware | Difference (standard error) |
+|---|---:|---:|---:|
+| Net marked P&L | $56.18 | $54.84 | -$1.33 (0.37) |
+| Max drawdown | $2.39 | $0.90 | -$1.49 (0.04) |
+
+Inventory-aware quoting had the lower drawdown in all 200 sessions and the higher P&L in 75. It cuts risk by 62% for 2.4% less profit.
+
+```bash
+python many_seeds.py --seeds 200
+```
+
 ## Limitations and next steps
 
-The synthetic flow and dealer are stylized; this is not an exchange replay. Latency, real queue estimates, market impact and liquidation costs are not fully modeled. Next steps include replaying recorded depth events and comparing distributions over many independent seeds.
+The synthetic flow and dealer are stylized; this is not an exchange replay. Latency, real queue estimates, market impact and liquidation costs are not fully modeled. Next steps include replaying recorded depth events.
 
-## Requirements and files
+## Files
 
 Python 3.10+; no third-party dependencies are required.
 
-- `market_maker.py` — original project implementation.
-- `requirements.txt` — dependency notes.
-- `results/` — outputs from the example run, including [terminal output](results/example_run.txt).
+- `market_maker.py`: the full implementation.
+- `many_seeds.py`: repeats the comparison over many seeds.
+- `session.csv`, `example_run.txt`: output from the seed 7 run.
 
-The example was rerun using the bundled source. This is a research/educational project; it is not a production system.
+This is a research and learning project, not a production system.
